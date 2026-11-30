@@ -8,14 +8,16 @@ import { Navbar } from "@/components/navbar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen font-sans selection:bg-emerald-200/70 dark:selection:bg-emerald-900/70 overflow-x-hidden">
+    <div className="min-h-screen font-sans selection:bg-emerald-200/70 dark:selection:bg-emerald-900/70">
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Skills />
-      <Contact />
-    </main>
+      <main className="overflow-x-clip">
+        <Hero />
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+    </div>
   );
 }

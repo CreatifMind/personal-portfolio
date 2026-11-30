@@ -23,6 +23,7 @@ export function Navbar() {
       setScrolledPastHero(window.scrollY > 180);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
