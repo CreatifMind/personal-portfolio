@@ -11,6 +11,7 @@ interface Project {
   highlights: string[];
   stack: string[];
   liveUrl?: string;
+  liveLabel?: string;
   featured?: boolean;
 }
 
@@ -41,7 +42,8 @@ const PROJECTS: Project[] = [
       "Delivered an interactive Streamlit interface for filtering trends and surfacing decision-ready insights.",
     ],
     stack: ["Python", "Streamlit", "Data Pipeline", "Analytics"],
-    liveUrl: "https://consumer-intelligence-pipeline.streamlit.app/",
+    liveUrl: "https://github.com/CreatifMind/Consumer-Intelligence-Pipeline",
+    liveLabel: "GitHub Repo",
   },
   {
     title: "Malas Money",
@@ -146,7 +148,7 @@ export function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors shrink-0"
                   >
-                    Live Showcase
+                    {featured.liveLabel ?? "Live Showcase"}
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 )}
@@ -210,7 +212,7 @@ export function Projects() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors shrink-0"
                     >
-                      Live App
+                      {project.liveLabel ?? "Live App"}
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   )}
