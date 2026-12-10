@@ -87,7 +87,15 @@ const LEADERSHIP_EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-function ExperienceRow({ item }: { item: ExperienceItem }) {
+function ExperienceRow({
+  item,
+  headingLevel = "h3",
+}: {
+  item: ExperienceItem;
+  headingLevel?: "h3" | "h4";
+}) {
+  const Heading = headingLevel;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-7 border-b border-border last:border-b-0">
       <div className="md:col-span-4 space-y-1">
@@ -102,9 +110,9 @@ function ExperienceRow({ item }: { item: ExperienceItem }) {
 
       <div className="md:col-span-8 space-y-3">
         <div>
-          <h3 className="text-base sm:text-lg font-semibold text-foreground leading-snug">
+          <Heading className="text-base sm:text-lg font-semibold text-foreground leading-snug">
             {item.role}
-          </h3>
+          </Heading>
           <p className="text-sm text-muted-foreground">{item.organization}</p>
         </div>
 
@@ -166,7 +174,11 @@ export function Experience() {
           </h3>
           <div className="border-t border-border">
             {LEADERSHIP_EXPERIENCE.map((item) => (
-              <ExperienceRow key={`${item.organization}-${item.period}`} item={item} />
+              <ExperienceRow
+                key={`${item.organization}-${item.period}`}
+                item={item}
+                headingLevel="h4"
+              />
             ))}
           </div>
         </motion.div>
