@@ -67,7 +67,7 @@ export function Hero() {
             Contact
           </a>
 
-          <div className="flex items-center gap-2 sm:ml-auto">
+          <div className="flex items-center gap-2 md:ml-auto">
             <a
               href="https://www.linkedin.com/in/chriswonglihong/"
               target="_blank"

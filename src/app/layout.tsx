@@ -15,7 +15,24 @@ const geistMono = Geist_Mono({
 import { ThemeProvider } from "@/components/theme-provider";
 import { MotionProvider } from "@/components/motion-provider";
 
+function getMetadataBase(): URL {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL;
+
+  if (siteUrl) {
+    const normalized = siteUrl.startsWith("http")
+      ? siteUrl
+      : `https://${siteUrl}`;
+    return new URL(normalized);
+  }
+
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
+  metadataBase: getMetadataBase(),
   title: "Chris Wong Lihong — Business & Data Analyst",
   description:
     "Business Analytics graduate from Sunway University building BI dashboards, data pipelines, and operational systems across five languages.",
@@ -26,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Chris Wong Lihong — Business & Data Analyst",
     description:
       "Business Analytics graduate building data systems, BI dashboards, and operational workflows.",
