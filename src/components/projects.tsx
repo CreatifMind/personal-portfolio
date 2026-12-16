@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 interface Project {
@@ -93,13 +90,7 @@ export function Projects() {
 
         <div className="space-y-6">
           {featured && (
-            <motion.article
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="rounded-xl border border-border bg-card p-6 sm:p-8"
-            >
+            <article className="rounded-xl border border-border bg-card p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
                 <span className="text-emerald-700 dark:text-emerald-400">
                   {featured.category}
@@ -153,17 +144,13 @@ export function Projects() {
                   </a>
                 )}
               </div>
-            </motion.article>
+            </article>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {secondary.map((project, index) => (
-              <motion.article
+            {secondary.map((project) => (
+              <article
                 key={project.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
                 className="flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-foreground/25"
               >
                 <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
@@ -217,17 +204,11 @@ export function Projects() {
                     </a>
                   )}
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
 
-          <motion.article
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="rounded-xl border border-border bg-card p-6 sm:p-8 transition-colors hover:border-foreground/25"
-          >
+          <article className="rounded-xl border border-border bg-card p-6 sm:p-8 transition-colors hover:border-foreground/25">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
               <span className="text-emerald-700 dark:text-emerald-400">
                 Venture · {VENTURE.role}
@@ -266,7 +247,7 @@ export function Projects() {
                 </span>
               ))}
             </div>
-          </motion.article>
+          </article>
         </div>
       </div>
     </section>

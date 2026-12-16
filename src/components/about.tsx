@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const EDUCATION = [
   {
     degree: "Bachelor of Business Analytics",
@@ -34,13 +30,7 @@ export function About() {
           </h2>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12"
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-7 space-y-5 text-base text-muted-foreground leading-relaxed">
             <p>
               I&apos;m a Business Analytics graduate from{" "}
@@ -106,7 +96,7 @@ export function About() {
               </ul>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

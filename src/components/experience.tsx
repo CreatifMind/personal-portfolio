@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 interface ExperienceItem {
   role: string;
   organization: string;
@@ -150,25 +146,13 @@ export function Experience() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="border-t border-border"
-        >
+        <div className="border-t border-border">
           {CORE_EXPERIENCE.map((item) => (
             <ExperienceRow key={`${item.organization}-${item.period}`} item={item} />
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mt-16"
-        >
+        <div className="mt-16">
           <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-6">
             Leadership Experience
           </h3>
@@ -181,7 +165,7 @@ export function Experience() {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

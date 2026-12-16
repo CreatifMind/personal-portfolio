@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const CORE_SKILLS = [
   {
     group: "Data & BI",
@@ -58,13 +54,7 @@ export function Skills() {
           </h2>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12"
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-7 space-y-8">
             {CORE_SKILLS.map((category) => (
               <div key={category.group} className="space-y-3">
@@ -106,7 +96,7 @@ export function Skills() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
