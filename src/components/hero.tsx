@@ -1,19 +1,11 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import { ArrowDownRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 
 export function Hero() {
   return (
     <section className="mx-auto max-w-5xl px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="space-y-8"
-      >
+      <div className="space-y-8">
         <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-muted-foreground">
           <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
           <span>Open to Analyst &amp; Consulting Roles · Malaysia / APAC</span>
@@ -94,7 +86,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
